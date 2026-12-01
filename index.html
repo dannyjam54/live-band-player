@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11151d">
+  <meta name="description" content="A simple live-band backing track player with tempo-based count-in.">
+  <title>Live Band Player</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">▶</div>
+        <div><div class="brand-title">LIVE BAND PLAYER</div><div class="brand-subtitle">BACKING TRACK CONTROL</div></div>
+      </div>
+      <div class="header-right">
+        <span id="connectionState" class="connection"><i></i> READY</span>
+        <button id="installBtn" class="button subtle hidden">Install app</button>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <div class="left-column">
+        <section class="panel now-panel">
+          <div class="panel-heading">
+            <span>NOW PLAYING</span>
+            <span id="playState" class="state-pill">STANDBY</span>
+          </div>
+          <div id="nowTitle" class="now-title">No track selected</div>
+          <div class="track-meta">
+            <span id="nowBpm">BPM —</span><span id="nowMeter">4/4</span><span id="nowDuration">--:--</span>
+          </div>
+
+          <div class="count-card" aria-live="polite">
+            <div id="countLabel" class="count-label">READY TO PLAY</div>
+            <div id="countNumber" class="count-number">—</div>
+            <div id="countDetail" class="count-detail">Choose a track, then press Play</div>
+            <div id="beatDots" class="beat-dots" aria-label="Beat indicator">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="playBtn" class="button play-button">▶ &nbsp; PLAY SELECTED</button>
+            <button id="stopBtn" class="button stop-button">■ &nbsp; STOP</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track"><div id="progressFill"></div></div>
+            <div class="progress-caption"><span id="elapsed">00:00</span><span id="remaining">--:--</span></div>
+          </div>
+        </section>
+
+        <section class="panel settings-panel">
+          <div class="section-title">COUNT-IN SETTINGS</div>
+          <div class="settings-grid">
+            <label>Count-in length
+              <select id="barsSelect">
+                <option value="1">1 bar</option>
+                <option value="2">2 bars</option>
+                <option value="4" selected>4 bars</option>
+                <option value="8">8 bars</option>
+                <option value="0">No count-in</option>
+              </select>
+            </label>
+            <label>Time signature
+              <select id="meterSelect">
+                <option value="4">4/4</option>
+                <option value="3">3/4</option>
+                <option value="6">6/8</option>
+              </select>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div><strong>Audible count-in click</strong><small>Accent on beat one of each bar</small></div>
+            <label class="switch"><input id="clickToggle" type="checkbox" checked><span></span></label>
+          </div>
+          <div class="setting-row volume-row">
+            <div><strong>Master volume</strong><small id="volumeValue">80%</small></div>
+            <input id="volumeSlider" type="range" min="0" max="100" value="80">
+          </div>
+          <p class="fine-print">The click is a count-in guide, not a continuous click track. Playback begins after the final count-in beat.</p>
+        </section>
+      </div>
+
+      <section class="panel playlist-panel">
+        <div class="playlist-heading">
+          <div><div class="section-title">SETLIST</div><div id="trackCount" class="muted">0 tracks loaded</div></div>
+          <label class="button add-button">＋ ADD MP3s<input id="fileInput" type="file" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden></label>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">♫</div>
+          <strong>Your setlist is empty</strong>
+          <p>Add MP3 backing tracks to get started. Your tracks and settings are saved in this browser on this device.</p>
+          <label class="button add-button">＋ CHOOSE AUDIO FILES<input type="file" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden class="empty-file-input"></label>
+        </div>
+        <ol id="trackList" class="track-list"></ol>
+        <div class="playlist-footer">
+          <span>SELECT A SONG TO EDIT ITS BPM</span>
+          <button id="clearListBtn" class="text-button">Clear setlist</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>LIVE BAND PLAYER · LOCAL PLAYBACK</span>
+      <span id="storageNote">Tracks saved on this device</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
